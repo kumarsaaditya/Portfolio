@@ -55,3 +55,7 @@ footer { margin-top: auto; padding-top: 48px; text-align: center; color: #888888
 #ascii-cat::before { content: ''; position: absolute; top: 12px; left: 20px; width: 38px; height: 17px; border-radius: 50%; background: linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0)); transform: rotate(-30deg); filter: blur(1px); pointer-events: none; }
 #ascii-cat::after { content: ''; position: absolute; bottom: 12px; right: 17px; width: 22px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); transform: rotate(-35deg); filter: blur(3px); pointer-events: none; }
 #ascii-cat pre { position: relative; z-index: 1; text-shadow: 0 1px 8px rgba(255,255,255,.25); }
+
+/* Reveal the cat only after its viewport position has been initialized. */
+#ascii-cat { visibility: hidden; }
+#ascii-cat[data-positioned] { visibility: visible; }
