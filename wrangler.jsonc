@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-11-27",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
