@@ -59,3 +59,45 @@ footer { margin-top: auto; padding-top: 48px; text-align: center; color: #888888
 /* Reveal the cat only after its viewport position has been initialized. */
 #ascii-cat { visibility: hidden; }
 #ascii-cat[data-positioned] { visibility: visible; }
+
+/* Blog: the same monochrome editor palette, with room for long-form reading. */
+.blog-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; padding-bottom: 28px; border-bottom: 1px solid #222; margin-bottom: 56px; }
+.blog-nav > a { color: #eee; }
+.blog-nav > div { display: flex; gap: 14px; align-items: center; }
+.blog-nav span { color: #666; }
+.blog-main { margin: 0 auto; width: 100%; }
+.blog-heading, .post-heading { text-align: left; margin-bottom: 42px; }
+.blog-heading p, .post-heading p { display: block; color: #999; font-size: 13px; line-height: 1.8; }
+.blog-heading h1 { margin-bottom: 16px; }
+.blog-heading .blog-eyebrow { color: #777; font-size: 11px; margin: 0 0 14px; }
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list > li { padding: 26px 0; margin: 0; border-top: 1px solid #222; }
+.post-list h2 { margin: 12px 0 10px; font-size: 21px; font-weight: 500; }
+.post-list h2::before, .prose h2::before { content: none; }
+.post-list h2 span { font-size: 14px; color: #777; }
+.post-meta { display: flex !important; justify-content: flex-start; align-items: center; gap: 10px; margin: 0; font-size: 11px !important; color: #888 !important; }
+.post-description, .blog-empty { color: #aaa; font-size: 13px; line-height: 1.8; margin: 0; }
+.back-to-blog { display: inline-block; color: #999; font-size: 12px; margin-bottom: 34px; }
+.post-heading h1 { margin: 18px 0 0; font-size: clamp(28px,5vw,40px); line-height: 1.25; overflow-wrap: anywhere; }
+.prose { font-size: 15px; line-height: 1.9; color: #ccc; overflow-wrap: anywhere; }
+.prose p { margin: 0 0 22px; }
+.prose h1, .prose h2, .prose h3 { margin: 36px 0 16px; font-weight: 500; color: #eee; line-height: 1.4; letter-spacing: -.03em; }
+.prose h1 { font-size: 28px; }.prose h2 { font-size: 23px; }.prose h3 { font-size: 19px; }
+.prose li { font-size: inherit; line-height: inherit; }
+.prose ul, .prose ol { padding-left: 26px; margin-bottom: 22px; }
+.prose a { color: #eee; text-decoration: underline; text-underline-offset: 4px; }
+.prose strong { font-weight: 700; color: #eee; }
+.prose code { font: .88em/1.6 ui-monospace,monospace; background: #141414; padding: 3px 5px; border-radius: 3px; }
+.prose pre { padding: 18px; background: #101010; border: 1px solid #222; border-radius: 5px; overflow-x: auto; margin: 24px 0; }
+.prose pre code { padding: 0; background: none; white-space: pre; }
+.prose blockquote { margin: 24px 0; padding: 0 0 0 20px; border-left: 2px solid #555; color: #999; }
+.prose hr { border: 0; border-top: 1px solid #333; margin: 36px 0; }
+.prose img { max-width: 100%; height: auto; border-radius: 4px; }
+.post-end { border-top: 1px solid #222; margin-top: 44px; padding-top: 24px; font-size: 12px; }
+.blog-page footer { padding-top: 72px; }
+@media(max-width:600px) { .blog-nav { font-size: 11px; margin-bottom: 40px; }.blog-nav > div { gap: 10px; }.prose { font-size: 14px; } }
+
+.post-author { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 11px; line-height: 1.6; color: #999; }
+.post-author strong { color: #ddd; font-weight: 500; }
+.admin-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border: 1px solid #3a3a3a; border-radius: 4px; color: #c7e2cc; font-size: 9px; }
+.admin-badge svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

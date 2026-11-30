@@ -4,3 +4,6 @@ out/
 .DS_Store
 .env*
 .wrangler/
+
+# Local blog-writing instructions
+/docs/BLOG.md

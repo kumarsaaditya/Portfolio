@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import DotGrid from '../components/DotGrid';
 import TypingName from '../components/TypingName';
 import FloatingCat from '../components/FloatingCat';
@@ -14,6 +15,8 @@ export default function Home() {
       <a href="https://www.linkedin.com/in/kumarsaaditya" target="_blank" rel="noopener noreferrer"><svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V19h-3V9h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.8 2 3.8 4.5Z"/></svg>LinkedIn</a>
       <span className="separator" aria-hidden="true">/</span>
       <span title="Résumé coming soon">Résumé</span>
+      <span className="separator" aria-hidden="true">/</span>
+      <Link href="/blog/">Blog</Link>
     </p>
   </header>
 
