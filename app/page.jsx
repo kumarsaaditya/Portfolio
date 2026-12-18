@@ -42,10 +42,10 @@ export default function Home() {
       <h2>Projects</h2>
       <ul><li><a href="https://github.com/hgovi/Fall-Math-199-Research" target="_blank" rel="noopener noreferrer">Signal Aggregation research</a> — ML models to jointly group stocks and combine trading signals to improve return forecasts across market conditions</li></ul>
       <ul><li><a href="https://github.com/dailybruin/meow" target="_blank" rel="noopener noreferrer">Meow</a> — Daily Bruin's Twitter and Facebook post scheduler</li></ul>
-      <ul><li><a href="https://github.com/kumarsaaditya/BruinCast" target="_blank" rel="noopener noreferrer">BruinCast</a> — AI-powered UCLA weather and commute planner using AWS services </li></ul>
+      <ul><li><a href="https://github.com/kumarsaaditya/h2run" target="_blank" rel="noopener noreferrer">h2run</a> — AI-powered CLI tool for UCLA Hoffman2 High Compute Cluster</li></ul>
     </section>
   </main>
-  <footer>Common sense isn&#39;t so common after all</footer>
+  <footer></footer>
   </div>
     <FloatingCat />
   </>;

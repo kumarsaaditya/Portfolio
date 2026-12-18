@@ -9,7 +9,7 @@ export default function BlogLayout({children}) {
         <div><Link href="/">Portfolio</Link><span aria-hidden="true">/</span><Link href="/blog/">Blog</Link></div>
       </nav>
       <main className="blog-main">{children}</main>
-      <footer>Common sense isn&#39;t so common after all</footer>
+      <footer></footer>
     </div>
   </>;
 }
