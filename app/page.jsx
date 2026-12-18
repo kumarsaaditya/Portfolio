@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import DotGrid from '../components/DotGrid';
+import ParticleRing from '../components/ParticleRing';
 import TypingName from '../components/TypingName';
-import FloatingCat from '../components/FloatingCat';
 export default function Home() {
   return <>
-    <DotGrid />
+    <ParticleRing />
     <div className="page">
 <header>
     <TypingName />
@@ -47,6 +46,5 @@ export default function Home() {
   </main>
   <footer></footer>
   </div>
-    <FloatingCat />
   </>;
 }

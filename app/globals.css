@@ -40,26 +40,6 @@ footer { margin-top: auto; padding-top: 48px; text-align: center; color: #888888
 @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typing-cursor { animation: none; } }
 
-#ascii-cat { position: fixed; left: 0; top: 0; z-index: 5; padding: 12px; color: #ddd; cursor: grab; touch-action: none; user-select: none; will-change: transform; }
-#ascii-cat pre { margin: 0; font: 15px/1.15 "SFMono-Regular", Consolas, monospace; white-space: pre; }
-#ascii-cat.dragging { cursor: grabbing; color: #fff; }
-#ascii-cat:focus-visible { outline: 1px dashed #aaa; outline-offset: 2px; }
-
-/* Visible bubble around the draggable ASCII cat. */
-#ascii-cat { width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(24,24,24,.94); box-shadow: 0 0 24px rgba(255,255,255,.12), inset 0 0 18px rgba(255,255,255,.04); color: #fff; z-index: 20; }
-#ascii-cat pre { font-size: 17px; text-align: left; pointer-events: none; }
-#ascii-cat:hover { border-color: #fff; box-shadow: 0 0 30px rgba(255,255,255,.2); }
-
-/* Glassy highlights give the companion bubble depth. */
-#ascii-cat { overflow: hidden; border-color: rgba(255,255,255,.55); background: radial-gradient(circle at 28% 20%, rgba(255,255,255,.25), transparent 40%), radial-gradient(circle at 75% 85%, rgba(255,255,255,.1), transparent 50%), rgba(22,22,22,.78); backdrop-filter: blur(8px); box-shadow: inset 2px 3px 8px rgba(255,255,255,.17), inset -3px -5px 12px rgba(0,0,0,.65), 0 12px 32px rgba(0,0,0,.4), 0 0 18px rgba(255,255,255,.07); }
-#ascii-cat::before { content: ''; position: absolute; top: 12px; left: 20px; width: 38px; height: 17px; border-radius: 50%; background: linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0)); transform: rotate(-30deg); filter: blur(1px); pointer-events: none; }
-#ascii-cat::after { content: ''; position: absolute; bottom: 12px; right: 17px; width: 22px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); transform: rotate(-35deg); filter: blur(3px); pointer-events: none; }
-#ascii-cat pre { position: relative; z-index: 1; text-shadow: 0 1px 8px rgba(255,255,255,.25); }
-
-/* Reveal the cat only after its viewport position has been initialized. */
-#ascii-cat { visibility: hidden; }
-#ascii-cat[data-positioned] { visibility: visible; }
-
 /* Blog: the same monochrome editor palette, with room for long-form reading. */
 .blog-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; padding-bottom: 28px; border-bottom: 1px solid #222; margin-bottom: 56px; }
 .blog-nav > a { color: #eee; }
@@ -101,3 +81,37 @@ footer { margin-top: auto; padding-top: 48px; text-align: center; color: #888888
 .post-author strong { color: #ddd; font-weight: 500; }
 .admin-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border: 1px solid #3a3a3a; border-radius: 4px; color: #c7e2cc; font-size: 9px; }
 .admin-badge svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Keep the white strokes clear at the edges and softer behind the text. */
+.particle-ring {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+  mask-image: linear-gradient(to right,
+    #000 max(0px, 50% - 480px),
+    #0008 max(22%, 50% - 305px),
+    #0008 min(78%, 50% + 305px),
+    #000 min(100%, 50% + 480px));
+}
+.particle-ring + .page { text-shadow: 0 0 2px #000, 0 0 4px #000, 0 0 7px #000; }
+
+.blog-grid {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blog-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px),
+                    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  mask-image: linear-gradient(#0003, #000 62%);
+}
+.blog-grid span { position: absolute; width: var(--cell); height: var(--cell); }
+.blog-page { text-shadow: 0 0 3px #000, 0 0 6px #000; }
